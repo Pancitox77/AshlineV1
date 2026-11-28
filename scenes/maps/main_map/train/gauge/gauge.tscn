@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b2msgk5e7gmar"]
+
+[ext_resource type="PackedScene" uid="uid://nharsxuxjm0d" path="res://assets/models/gauge.glb" id="1_08pd7"]
+[ext_resource type="Script" uid="uid://cakc1xqjrvreg" path="res://scenes/maps/main_map/train/gauge/gauge.gd" id="2_dup1l"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uq3cq"]
+transparency = 1
+albedo_color = Color(0.2509804, 0.2509804, 0.2509804, 0.3137255)
+
+[node name="Gauge" unique_id=1570640189 instance=ExtResource("1_08pd7")]
+script = ExtResource("2_dup1l")
+generation_per_second = 2.0
+
+[node name="Tube" parent="." index="1" unique_id=14332033]
+surface_material_override/0 = SubResource("StandardMaterial3D_uq3cq")
+
+[node name="GenerationTimer" type="Timer" parent="." index="6" unique_id=505099608]
+autostart = true
+
+[connection signal="timeout" from="GenerationTimer" to="." method="_on_generation_timer_timeout"]
