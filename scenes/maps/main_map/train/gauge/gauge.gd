@@ -13,14 +13,26 @@ extends Node3D
 @onready var tube_fill : MeshInstance3D = $Fill
 @onready var lever : MeshInstance3D = $LeverStick
 @onready var generation_timer : Timer = $GenerationTimer
+@onready var animation_player : AnimationPlayer = $AnimationPlayer
 
 var _generation_per_second : float = 1.0
 var _tube_fill_material : Material = null
+var _is_pulling_lever : bool = false
 
 
 func _ready() -> void:
 	_apply_generation_rate()
 	_apply_tube_fill_material()
+
+
+# Llamado al interactuar con el medidor
+func pull_lever():
+	if _is_pulling_lever: return
+	
+	_is_pulling_lever = true
+	animation_player.play("pull_lever")
+	await animation_player.animation_finished
+	_is_pulling_lever = false
 
 
 func _on_generation_timer_timeout():
