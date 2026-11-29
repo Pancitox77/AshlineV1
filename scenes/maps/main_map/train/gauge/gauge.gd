@@ -1,5 +1,6 @@
 extends Node3D
 
+signal harvested(amount: int)
 
 @export var max_capacity : float = 100
 @export var generation_per_second : float:
@@ -25,14 +26,29 @@ func _ready() -> void:
 	_apply_tube_fill_material()
 
 
-# Llamado al interactuar con el medidor
-func pull_lever():
-	if _is_pulling_lever: return
+# Llamado por el Raycast/Jugador
+func interact(_player):
+	if current_capacity > 0.0:
+		_collect()
 	
+	# Se puede tirar la palanca aunque esté vacío
+	if !_is_pulling_lever:
+		_pull_lever()
+
+
+# Llamado al interactuar con el medidor
+func _pull_lever():
 	_is_pulling_lever = true
 	animation_player.play("pull_lever")
+	
 	await animation_player.animation_finished
 	_is_pulling_lever = false
+
+
+func _collect():
+	harvested.emit(current_capacity)
+	current_capacity = 0.0
+	_update_fill_model()
 
 
 func _on_generation_timer_timeout():

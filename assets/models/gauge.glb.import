@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/gauge.glb-12f64e3faed742d0ae3af4f6ebc3b5be.sc
 
 [params]
 
-nodes/root_type=""
+nodes/root_type="StaticBody3D"
 nodes/root_name=""
 nodes/root_script=null
 mesh_library/use_node_names_as_mesh_names=false

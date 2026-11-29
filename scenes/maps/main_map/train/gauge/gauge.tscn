@@ -44,17 +44,39 @@ _data = {
 &"pull_lever": SubResource("Animation_dup1l")
 }
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_s6jmc"]
+size = Vector3(1.1719971, 2.810791, 0.93652344)
+
 [node name="Gauge" unique_id=1570640189 instance=ExtResource("1_08pd7")]
+collision_layer = 5
+collision_mask = 0
 script = ExtResource("2_dup1l")
 generation_per_second = 2.0
 
-[node name="Tube" parent="." index="1" unique_id=14332033]
+[node name="Base" parent="." index="0" unique_id=1638590113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.030966282, 1.4, 0)
+
+[node name="Tube" parent="." index="1" unique_id=962317965]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.030966282, 1.4, 0)
 surface_material_override/0 = SubResource("StandardMaterial3D_uq3cq")
+
+[node name="Top" parent="." index="3" unique_id=1729815002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.030966282, 1.4, 0)
+
+[node name="LeverBase" parent="." index="4" unique_id=2117905632]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.030966282, 1.4, 0)
+
+[node name="LeverStick" parent="." index="5" unique_id=523052177]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55046827, 0.12682116, -0.016516872)
 
 [node name="GenerationTimer" type="Timer" parent="." index="6" unique_id=505099608]
 autostart = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." index="7" unique_id=903881195]
 libraries/ = SubResource("AnimationLibrary_7s43r")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="8" unique_id=1912227883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.085998535, 1.3988037, 0.0073242188)
+shape = SubResource("BoxShape3D_s6jmc")
 
 [connection signal="timeout" from="GenerationTimer" to="." method="_on_generation_timer_timeout"]
