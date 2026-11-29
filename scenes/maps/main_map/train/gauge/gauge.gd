@@ -22,6 +22,7 @@ var _is_pulling_lever : bool = false
 
 
 func _ready() -> void:
+	tube_fill.scale = Vector3(1, 0, 1)
 	_apply_generation_rate()
 	_apply_tube_fill_material()
 
