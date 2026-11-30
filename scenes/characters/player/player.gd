@@ -10,10 +10,6 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
-	# salto
-	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = jump_velocity
-
 	# movimiento relativo a la cámara
 	var input_dir := Input.get_vector("move_left", "move_right", "move_front", "move_back")
 	var direction = $CameraPivot.global_transform.basis * Vector3(input_dir.x, 0, input_dir.y)
