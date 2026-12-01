@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cb7ts8aiubgby"]
+
+[ext_resource type="PackedScene" uid="uid://dd1rbbn4rd5tm" path="res://assets/models/stairs.glb" id="1_cacaq"]
+[ext_resource type="Script" uid="uid://cmxbfb3wqma04" path="res://scenes/maps/main_map/train/stairs/stairs.gd" id="2_i8807"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6gn2o"]
+size = Vector3(0.66748047, 3.7096558, 1)
+
+[node name="Stairs" unique_id=2142147026 instance=ExtResource("1_cacaq")]
+collision_layer = 5
+collision_mask = 0
+script = ExtResource("2_i8807")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="6" unique_id=363380979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008544922, 0.51400757, 0)
+shape = SubResource("BoxShape3D_6gn2o")

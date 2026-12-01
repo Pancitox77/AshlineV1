@@ -4,3 +4,6 @@
 
 # Blender backup
 *.blend1
+
+# CSV backup
+.~lock.Messages.csv#
